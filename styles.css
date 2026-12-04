@@ -1,0 +1,971 @@
+/* ==========================================================================
+   VARIABLES DE SISTEMA DE DISEÑO (DESIGN TOKENS)
+   ========================================================================== */
+:root {
+  /* Colores de marca */
+  --color-primario: #FD832D;
+  --color-secundario: #195FBD;
+  --color-secundario-azul: #195FBD;
+  --color-secundario-verde: #778D3F;
+  --color-secundario-amarillo: #EBDB80;
+  --color-texto: #030507;
+  --color-fondo: #F9FCF9;
+  --color-borde: #EBDB80;
+
+  /* Tipografías oficiales de Typekit */
+  --font-base: "inter-18pt", "inter-24pt", "inter-28pt", "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: "termina", sans-serif;
+  --font-horario: "termina", sans-serif;
+
+  /* Escala tipográfica */
+  --tipo-base: 1rem;       /* 16px */
+  --tipo-pequeño: 0.875rem;
+  --tipo-grande: 1.25rem;
+  --tipo-display: 1.75rem;
+
+  /* Espaciado */
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 1rem;
+  --espacio-md: 1.5rem;
+  --espacio-lg: 2rem;
+}
+
+/* ==========================================================================
+   RESET Y ESTILOS BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--tipo-base);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  /* Textura de fondo con papel artesanal al 52% de opacidad sobre #F9FCF9 */
+  background-image:
+    linear-gradient(rgba(249, 252, 249, 0.48), rgba(249, 252, 249, 0.48)),
+    url('imagenes/fondopapel.png');
+  background-repeat: repeat;
+  background-size: cover;
+  background-position: center top;
+  min-width: 320px; /* Soporta resoluciones bajas (ej. 320px, 360px) sin desbordar */
+  width: 100%;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   GRILLA PRINCIPAL DEL LAYOUT (MOBILE-FIRST: 1 COLUMNA)
+   ========================================================================== */
+.layout-grid {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "hero"
+    "main"
+    "footer";
+}
+
+/* ==========================================================================
+   1. HEADER (Fondo y Logotipo integrados mediante header1.png a ancho total)
+   ========================================================================== */
+.header {
+  grid-area: header;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  overflow: visible; /* Nunca corta el isotipo ni las hojas colgantes del banner */
+  background: transparent;
+  border: none;
+  height: clamp(175px, 28vw, 220px);
+}
+
+.header__contenedor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 
+   Imagen principal header1.png:
+   top: -12px para subir la imagen del header sin cortar el borde inferior.
+   object-position: center bottom ancla las letras y hojas al borde inferior
+   para que nunca se recorten al cambiar la resolución.
+*/
+.header__banner {
+  position: absolute;
+  top: -12px; /* Sube la imagen del header */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% + 12px);
+  margin: 0;
+  overflow: visible;
+}
+
+.header__banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+/* Estrella decorativa celeste con margen chico */
+.header__estrella {
+  position: absolute;
+  top: 14px;
+  left: clamp(10px, 2.5vw, 18px);
+  z-index: 5;
+}
+
+.header__estrella-img {
+  width: clamp(20px, 4.5vw, 28px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* 
+   Isotipo Luna (isotipo2.png):
+   Centrado horizontalmente justo en la parte superior de "La Culturosa".
+   Escala de forma fluida según el ancho de pantalla.
+*/
+.header__isotipo {
+  position: absolute;
+  bottom: 37%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.header__isotipo-img {
+  width: clamp(64px, 16vw, 95px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+/* ==========================================================================
+   2. HERO (Ocupa toda la anchura en todos los tamaños)
+   ========================================================================== */
+.hero {
+  grid-area: hero;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: 2.75rem var(--espacio-sm) 2rem;
+  text-align: center;
+}
+
+.hero__contenedor {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--tipo-display);
+  font-weight: 900;
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-xs);
+  letter-spacing: -0.01em;
+}
+
+.hero__texto {
+  font-size: var(--tipo-grande);
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 3rem;
+  color: var(--color-texto);
+}
+
+.hero__separador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5.5rem auto 3rem;
+}
+
+.separador-variable-1__img {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   3. MAIN CONTENT (Espacio variable según tamaño)
+   ========================================================================== */
+.main {
+  grid-area: main;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: var(--espacio-md) var(--espacio-sm);
+}
+
+/* --- TALLERES (Mano de cartas en abanico) --- */
+.talleres {
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.talleres__titulo,
+.actividades__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--tipo-grande);
+  font-weight: 800;
+  margin-bottom: var(--espacio-md);
+  color: var(--color-texto);
+  text-align: center;
+}
+
+.actividades__titulo {
+  margin-bottom: 2.75rem;
+}
+
+/* Contenedor de la mano de cartas */
+.talleres__contenedor {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-x: auto;
+  padding: 1.75rem 1rem 1.5rem;
+  gap: 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.talleres__contenedor::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barra deslizadora botánica personalizada (< 960px) */
+.talleres__barra {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0.25rem 1rem 0;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.talleres__barra-pista {
+  position: relative;
+  width: min(92%, 340px);
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.talleres__barra-pista::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-color: rgba(119, 141, 63, 0.22);
+  border-radius: 999px;
+}
+
+.talleres__barra-thumb {
+  position: relative;
+  z-index: 1;
+  width: 185px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Estructura de la tarjeta: toda la carta tiene fondo integrado, sin bordes agregados */
+.taller-card {
+  position: relative;
+  width: 246px;
+  min-width: 246px;
+  aspect-ratio: 2164 / 2751;
+  container-type: inline-size;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  padding: 0;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  cursor: pointer;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+/* Variantes de fondo para las cartas */
+.taller-card--orange {
+  background-color: var(--color-primario);
+  background-image: url('imagenes/cardtaller1_fondo.png');
+}
+
+/* Carta 1: Taller de ajedrez — imagen completa de referencia (cardtaller1.png).
+   El título, foto y horario ya vienen en la imagen, se ocultan los overlays HTML. */
+.talleres__contenedor .taller-card:nth-child(1) {
+  background-image: url('imagenes/cardtaller1.png');
+}
+.talleres__contenedor .taller-card:nth-child(1) .taller-card__titulo,
+.talleres__contenedor .taller-card:nth-child(1) .taller-card__figura,
+.talleres__contenedor .taller-card:nth-child(1) .taller-card__datos {
+  display: none;
+}
+
+.taller-card--green {
+  background-color: var(--color-secundario-verde);
+  background-image: url('imagenes/cardtaller2.png');
+}
+
+.taller-card--blue {
+  background-color: var(--color-secundario-azul);
+  background-image: url('imagenes/cardtaller3.png');
+}
+
+/* Título de la tarjeta: replicando la configuración de "Taller de ajedrez" */
+.taller-card__titulo {
+  position: absolute;
+  top: 2.5%;
+  left: 5%;
+  right: 5%;
+  height: 15.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 7.7cqw;
+  font-weight: 800;
+  color: var(--color-texto);
+  text-align: center;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Marco de la imagen: replicando posición exacta (18.26% a 62.11%) y borde amarillo */
+.taller-card__figura {
+  position: absolute;
+  top: 18.26%;
+  left: 7.6%;
+  right: 7.6%;
+  height: 43.85%;
+  overflow: hidden;
+  border: 0.75cqw solid var(--color-borde);
+  border-radius: 0.9cqw;
+  background-color: #222222;
+}
+
+.taller-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.taller-card:hover .taller-card__img {
+  transform: scale(1.06);
+}
+
+/* Bloque de horario: replicando posición, tamaño y espaciado exactos de "Taller de ajedrez" */
+.taller-card__datos {
+  position: absolute;
+  top: 65.54%;
+  bottom: 6.25%;
+  left: 7.4%;
+  right: 7.4%;
+  border: none;
+  border-radius: 0;
+  padding: 5.5% 4% 8.5% 11.6%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  background-color: transparent;
+}
+
+.taller-card__dia {
+  font-family: var(--font-horario);
+  font-size: 6.2cqw;
+  font-weight: 800;
+  color: var(--color-texto);
+  line-height: 1.1;
+}
+
+.taller-card__horario {
+  font-family: var(--font-horario);
+  font-size: 6.2cqw;
+  font-weight: 800;
+  color: var(--color-texto);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.taller-card__adorno {
+  display: none; /* El adorno floral ya viene integrado en el diseño de la tarjeta */
+}
+
+/* Separador 2: misma configuración que separador variable 1, un poco más chico y con más aire */
+.talleres__separador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6.5rem auto 5.5rem;
+}
+
+.separador-variable-2__img {
+  max-width: 192px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* --- ACTIVIDADES (Grid de cards) --- */
+.actividades {
+  margin-top: 1rem;
+  margin-bottom: 4rem;
+}
+
+.actividades__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+  gap: var(--espacio-md);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.actividad-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.actividad-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.actividad-card__figura {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.actividad-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.actividad-card:hover .actividad-card__img {
+  transform: scale(1.04);
+}
+
+.actividad-card__datos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: var(--espacio-xs) 0.75rem;
+  background-color: #FAFAFA;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  font-family: var(--font-horario);
+  font-size: clamp(0.72rem, 1vw, 0.84rem);
+  font-weight: 700;
+  color: var(--color-secundario-azul);
+  white-space: nowrap;
+}
+
+.actividad-card__hora {
+  color: var(--color-texto);
+}
+
+.actividad-card__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--tipo-base);
+  font-weight: 800;
+  padding: var(--espacio-sm) var(--espacio-sm) var(--espacio-xs);
+  color: var(--color-texto);
+  line-height: 1.25;
+}
+
+.actividad-card__texto {
+  font-size: var(--tipo-pequeño);
+  color: #555555;
+  padding: 0 var(--espacio-sm) var(--espacio-sm);
+  flex-grow: 1;
+}
+
+.actividad-card__acciones {
+  padding: 0 var(--espacio-sm) var(--espacio-sm);
+}
+
+.actividad-card__boton {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #111111;
+  color: #FFFFFF;
+  font-size: var(--tipo-pequeño);
+  font-weight: 700;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.actividad-card__boton:hover {
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. FOOTER (Ocupa toda la anchura en todos los tamaños)
+   ========================================================================== */
+.footer {
+  grid-area: footer;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  background-color: var(--color-primario);
+  color: #030507;
+  padding: 1.75rem var(--espacio-sm);
+  border-top: 3px solid var(--color-borde);
+}
+
+.footer__contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-sm);
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer__isotipo-img {
+  width: clamp(64px, 7.5vw, 96px);
+  height: auto;
+  object-fit: contain;
+}
+
+.footer__info {
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer__esperamos {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.56rem);
+  font-weight: 800;
+  color: #030507;
+  text-align: center;
+  margin-bottom: 0.35rem;
+  line-height: 1.2;
+}
+
+.footer__horarios {
+  font-family: var(--font-horario);
+  font-size: clamp(0.8rem, 1.15vw, 0.92rem);
+  font-weight: 600;
+  color: #030507;
+  margin-bottom: 0.2rem;
+  line-height: 1.4;
+}
+
+.footer__direccion {
+  font-size: clamp(0.8rem, 1.15vw, 0.92rem);
+  font-weight: 600;
+  font-style: normal;
+  color: #030507;
+  line-height: 1.4;
+}
+
+.footer__redes {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-md);
+}
+
+.footer__link-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  color: #030507;
+  font-family: var(--font-base); /* Inter regular para la molécula de redes */
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.4vw, 1.56rem); /* igual a .footer__esperamos */
+  line-height: 1.2;
+}
+
+/* Capa de fusión oscurecer en logo de Instagram */
+.footer__figura-instagram,
+.logo-instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer__instagram-img,
+.logo-instagram img {
+  width: clamp(22px, 2.4vw, 32px);
+  height: clamp(22px, 2.4vw, 32px);
+  object-fit: contain;
+  /* Capa de fusión oscurecer */
+  mix-blend-mode: darken;
+}
+
+/* Sin efecto hover sobre el icono de Instagram */
+.footer__link-instagram:hover,
+.footer__link-instagram:hover .footer__instagram-img,
+.footer__link-instagram:hover .logo-instagram img {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Estrella decorativa en esquina superior derecha del bloque del footer */
+.footer__estrella {
+  position: absolute;
+  top: 16px;
+  right: clamp(12px, 2.5vw, 20px);
+  z-index: 5;
+}
+
+.footer__estrella-img {
+  width: clamp(22px, 4.5vw, 30px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   BREAKPOINT TABLET: min-width 768px (2 COLUMNAS)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .layout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "header header"
+      "hero   hero"
+      "main   main"
+      "footer footer";
+  }
+
+  /* Header en Tablet: escala intermedia sin cortar borde inferior */
+  .header {
+    height: clamp(225px, 24vw, 295px);
+  }
+
+  .header__banner {
+    top: -12px;
+    height: calc(100% + 12px);
+  }
+
+  .header__estrella {
+    top: 18px;
+    left: clamp(14px, 2vw, 22px);
+  }
+
+  .header__estrella-img {
+    width: 32px;
+  }
+
+  .header__isotipo {
+    bottom: 38%;
+  }
+
+  .header__isotipo-img {
+    width: clamp(92px, 11vw, 126px); /* Escala proporcionalmente en tablet */
+  }
+
+  .main {
+    max-width: 92%;
+    margin: 0 auto;
+    padding: var(--espacio-lg) var(--espacio-md);
+  }
+
+  /* Actividades: 2 columnas en Tablet manteniendo tamaño compacto */
+  .actividades__grid {
+    grid-template-columns: repeat(2, minmax(0, 275px));
+    justify-content: center;
+  }
+
+  .footer {
+    padding: 2rem var(--espacio-md);
+  }
+
+  .footer__contenedor {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 var(--espacio-md);
+  }
+
+  .footer__isotipo {
+    justify-self: start;
+  }
+
+  .footer__info {
+    justify-self: center;
+    margin: 0;
+    text-align: center;
+  }
+
+  .footer__redes {
+    justify-self: end;
+  }
+
+  .footer__estrella {
+    top: 18px;
+    right: clamp(14px, 2vw, 22px);
+  }
+
+  .footer__estrella-img {
+    width: 32px;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT INTERMEDIO (min-width 960px):
+   Mantiene la mano de cartas en abanico hasta ~960px; por debajo cambia a carrusel
+   ========================================================================== */
+@media (min-width: 960px) {
+  .talleres__barra {
+    display: none;
+  }
+
+  .talleres__contenedor {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 3.5rem 1rem 4.5rem;
+    overflow: visible;
+  }
+
+  .taller-card {
+    width: clamp(188px, 18vw, 236px);
+    min-width: clamp(188px, 18vw, 236px);
+    padding: 0;
+    margin-left: -36px;
+    box-shadow: -5px 6px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  .taller-card:first-child {
+    margin-left: 0;
+  }
+
+  /* Rotación más pronunciada y curvatura uniforme para que ajedrez y literatura queden debajo en el arco */
+  .talleres__contenedor .taller-card:nth-child(1) { z-index: 1; transform: translateY(60px) rotate(-12deg); }
+  .talleres__contenedor .taller-card:nth-child(2) { z-index: 2; transform: translateY(26px) rotate(-7deg); }
+  .talleres__contenedor .taller-card:nth-child(3) { z-index: 3; transform: translateY(0px) rotate(-2.5deg); }
+  .talleres__contenedor .taller-card:nth-child(4) { z-index: 4; transform: translateY(0px) rotate(2.5deg); }
+  .talleres__contenedor .taller-card:nth-child(5) { z-index: 5; transform: translateY(26px) rotate(7deg); }
+  .talleres__contenedor .taller-card:nth-child(6) { z-index: 6; transform: translateY(60px) rotate(12deg); }
+
+  /* Interacción Hover: la carta seleccionada sube, se endereza a 0° y escala */
+  .talleres__contenedor .taller-card:hover {
+    transform: translateY(-30px) rotate(0deg) scale(1.08) !important;
+    z-index: 25 !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT DESKTOP: min-width 1280px (3 COLUMNAS)
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .layout-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "header header header"
+      "hero   hero   hero"
+      "main   main   main"
+      "footer footer footer";
+  }
+
+  .header,
+  .hero,
+  .footer {
+    grid-column: 1 / -1;
+  }
+
+  /* Header en Desktop: subido (-12px), sin recortes abajo, luna justo sobre "La Culturosa" */
+  .header {
+    height: clamp(275px, 21.5vw, 440px);
+  }
+
+  .header__banner {
+    top: -12px;
+    height: calc(100% + 12px);
+  }
+
+  .header__estrella {
+    top: 22px;
+    left: clamp(20px, 2vw, 36px);
+  }
+
+  .header__estrella-img {
+    width: 38px;
+  }
+
+  .header__isotipo {
+    bottom: 8.6vw;
+  }
+
+  .header__isotipo-img {
+    width: clamp(120px, 9.6vw, 190px); /* Tamaño proporcional en desktop */
+  }
+
+  .main {
+    grid-column: 1 / -1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: var(--espacio-lg);
+  }
+
+  .taller-card {
+    width: clamp(232px, 18vw, 258px);
+    min-width: clamp(232px, 18vw, 258px);
+    padding: 0;
+    margin-left: -48px;
+  }
+
+  /* Actividades: 4 columnas en desktop para los 4 eventos */
+  .actividades__grid {
+    grid-template-columns: repeat(4, minmax(0, 285px));
+    justify-content: center;
+    gap: var(--espacio-sm);
+  }
+
+  .footer {
+    padding: 2.25rem var(--espacio-lg);
+  }
+
+  .footer__contenedor {
+    padding: 0 var(--espacio-lg);
+  }
+
+  .footer__estrella {
+    top: 22px;
+    right: clamp(20px, 2vw, 36px);
+  }
+
+  .footer__estrella-img {
+    width: 38px;
+  }
+}
+
+/* ==========================================================================
+   ADAPTACIÓN PARA RESOLUCIONES MÓVILES PEQUEÑAS
+   (La imagen del header sube progresivamente y el isotipo de la luna adapta su tamaño)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .header {
+    height: 175px;
+  }
+
+  .header__banner {
+    top: -14px; /* Sube la imagen del header a medida que disminuye la resolución */
+    height: calc(100% + 14px);
+  }
+
+  .header__isotipo {
+    bottom: 37%;
+  }
+
+  .header__isotipo-img {
+    width: 68px; /* Escala proporcional sobre "La Culturosa" */
+  }
+
+  .header__estrella {
+    top: 12px;
+    left: 12px;
+  }
+
+  .header__estrella-img {
+    width: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    height: 148px;
+  }
+
+  .header__banner {
+    top: -16px; /* Sube más en resoluciones mínimas para mantener centrado */
+    height: calc(100% + 16px);
+  }
+
+  .header__isotipo {
+    bottom: 37%;
+  }
+
+  .header__isotipo-img {
+    width: 52px;
+  }
+
+  .header__estrella {
+    top: 10px;
+    left: 10px;
+  }
+
+  .header__estrella-img {
+    width: 18px;
+  }
+}

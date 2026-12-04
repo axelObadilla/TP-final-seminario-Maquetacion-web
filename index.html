@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Culturosa | Espacio Cultural y Comunitario</title>
+  
+  <!-- Tipografías oficiales de Adobe Typekit: Termina (títulos y horarios) e Inter (textos) -->
+  <link rel="stylesheet" href="https://use.typekit.net/fok7zxf.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="layout-grid">
+
+  <!-- ========================================================================
+       1. HEADER (Organismo: seccion-header)
+       Logotipo y fondo integrados mediante header1.png a ancho completo
+       ======================================================================== -->
+  <header class="header seccion-header" id="inicio">
+    <div class="header__contenedor contenedor-header">
+      
+      <!-- Átomo: imagen-estrella-1 (Esquina superior izquierda con margen chico) -->
+      <figure class="header__estrella imagen-estrella-1">
+        <img src="imagenes/estrella_2.png" alt="Estrella decorativa celeste" class="header__estrella-img">
+      </figure>
+
+      <!-- Átomo: isotipo-1 (isotipo2.png: Luna azul y dorada, centrada arriba tocando el borde superior) -->
+      <figure class="header__isotipo isotipo-1">
+        <img src="imagenes/isotipo2.png" alt="Isotipo La Culturosa" class="header__isotipo-img">
+      </figure>
+
+      <!-- Átomo: header-fondo + logo (header1.png ocupa todo el ancho con recorte lateral) -->
+      <figure class="header__banner header-fondo">
+        <img src="imagenes/header1.png" alt="La Culturosa - Espacio Cultural" class="header__banner-img">
+      </figure>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO (Organismo: seccion-hero)
+       Ocupa toda la anchura en todos los tamaños.
+       ======================================================================== -->
+  <section class="hero seccion-hero" aria-labelledby="hero-titulo">
+    <div class="hero__contenedor">
+      <h1 class="hero__titulo" id="hero-titulo">
+        Centro Cultural &amp; Espacio Lúdico
+      </h1>
+
+      <p class="hero__texto texto-hero">
+        Un lugar donde convergen artistas, jugones, lectores y demás gente rara.
+      </p>
+
+      <!-- Átomo: separador-variable-1 (Doodle astrológico / floral) -->
+      <div class="hero__separador separador-variable-1" aria-hidden="true" role="separator">
+        <img src="imagenes/separador1.png" alt="Separador floral y astrológico decorativo" class="separador-variable-1__img">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. MAIN CONTENT (Contenido principal: espacio variable según tamaño)
+       ======================================================================== -->
+  <main class="main main-content">
+    
+    <!-- SECCIÓN TALLERES (Organismo: seccion-talleres) -->
+    <section class="talleres seccion-talleres" id="talleres" aria-labelledby="talleres-titulo">
+      <h2 class="talleres__titulo" id="talleres-titulo">
+        ¡Talleres disponibles!
+      </h2>
+
+      <!-- Molécula: contenedor-taller (Mano de cartas en abanico) -->
+      <div class="talleres__contenedor contenedor-taller" role="region" aria-label="Mano de cartas de talleres">
+        
+        <!-- 1. Taller de ajedrez (Naranja) -->
+        <article class="taller-card tarjeta-fondo taller-card--orange">
+          <h3 class="taller-card__titulo titulo-taller">Taller de ajedrez</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/ajedrez.png" alt="Taller de ajedrez en La Culturosa" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Lunes</span>
+            <time class="taller-card__horario" datetime="17:00/19:00">17:00 a 19:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+        <!-- 2. Taller de guitarra (Verde) -->
+        <article class="taller-card tarjeta-fondo taller-card--green">
+          <h3 class="taller-card__titulo titulo-taller">Taller de guitarra</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/guitarra.png" alt="Taller de guitarra acústica" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Lunes</span>
+            <time class="taller-card__horario" datetime="17:00/19:00">17:00 a 19:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+        <!-- 3. Taller de acuarelas (Naranja) -->
+        <article class="taller-card tarjeta-fondo taller-card--orange">
+          <h3 class="taller-card__titulo titulo-taller">Taller de acuarelas</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/acuarelas.png" alt="Taller de acuarelas e ilustración" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Lunes</span>
+            <time class="taller-card__horario" datetime="18:00/20:00">18:00 a 20:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+        <!-- 4. Taller de encuadernación (Blue) -->
+        <article class="taller-card tarjeta-fondo taller-card--blue">
+          <h3 class="taller-card__titulo titulo-taller">Taller de encuadernación</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/encuadernacion.png" alt="Taller de encuadernación artesanal" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Martes</span>
+            <time class="taller-card__horario" datetime="17:00/19:00">17:00 a 19:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+        <!-- 5. Taller de teatro (Naranja) -->
+        <article class="taller-card tarjeta-fondo taller-card--orange">
+          <h3 class="taller-card__titulo titulo-taller">Taller de teatro</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/teatro.png" alt="Taller de teatro y expresión corporal" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Martes</span>
+            <time class="taller-card__horario" datetime="17:00/19:00">17:00 a 19:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+        <!-- 6. Taller de literatura (Verde) -->
+        <article class="taller-card tarjeta-fondo taller-card--green">
+          <h3 class="taller-card__titulo titulo-taller">Taller de literatura</h3>
+          <figure class="taller-card__figura imagen-taller">
+            <img src="imagenes_taller/literatura.png" alt="Taller de literatura y club de lectura" class="taller-card__img" loading="lazy">
+          </figure>
+          <div class="taller-card__datos datos-taller">
+            <span class="taller-card__dia">Miércoles</span>
+            <time class="taller-card__horario" datetime="17:00/19:00">17:00 a 19:00 hs</time>
+            <div class="taller-card__adorno" aria-hidden="true">༺ ❀ ༻</div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Barra deslizadora botánica para el carrusel de tarjetas (< 960px) -->
+      <div class="talleres__barra" id="talleres-barra" aria-hidden="true">
+        <div class="talleres__barra-pista">
+          <img src="imagenes/barra_talleres.png" alt="" class="talleres__barra-thumb" id="talleres-barra-thumb" draggable="false">
+        </div>
+      </div>
+
+      <!-- Átomo: separador-variable-2 (Doodle lunar y estrellas) -->
+      <div class="talleres__separador separador-variable-2" aria-hidden="true" role="separator">
+        <img src="imagenes/separador2.png" alt="Separador lunar decorativo" class="separador-variable-2__img">
+      </div>
+    </section>
+
+    <!-- SECCIÓN ACTIVIDADES (Organismo: seccion-card) -->
+    <section class="actividades seccion-card" id="actividades" aria-labelledby="actividades-titulo">
+      <h2 class="actividades__titulo" id="actividades-titulo">
+        Próximas Actividades y Eventos
+      </h2>
+
+      <!-- Grid de cards de actividades -->
+      <div class="actividades__grid">
+        
+        <!-- Actividad 1: Torneo La Campaña -->
+        <article class="actividad-card">
+          <figure class="actividad-card__figura imagen-card">
+            <img src="imagenes/evento1.png" alt="Afiche Torneo de Estrategia La Campaña Formato 2v2" class="actividad-card__img" loading="lazy">
+          </figure>
+          <div class="actividad-card__datos datos-card">
+            <time class="actividad-card__fecha" datetime="2026-11-10">Martes 10/11/26</time>
+            <time class="actividad-card__hora" datetime="19:00">19:00 hs</time>
+          </div>
+          <h3 class="actividad-card__titulo">Torneo de Estrategia La Campaña</h3>
+          <p class="actividad-card__texto texto-card">Torneo de juegos de mesa en equipos de dos. Podés venir con tu dupla o armar equipo acá.</p>
+          <div class="actividad-card__acciones">
+            <a href="#inscripcion-torneo" class="actividad-card__boton boton-card" role="button">Inscribirme / Más info</a>
+          </div>
+        </article>
+
+        <!-- Actividad 2: Torneo Ajedrez El Culturoso -->
+        <article class="actividad-card">
+          <figure class="actividad-card__figura imagen-card">
+            <img src="imagenes/evento2.png" alt="Afiche Torneo de Ajedrez clásico El Culturoso de los Jueves" class="actividad-card__img" loading="lazy">
+          </figure>
+          <div class="actividad-card__datos datos-card">
+            <time class="actividad-card__fecha" datetime="2026-11-05">Jueves 05/11/26</time>
+            <time class="actividad-card__hora" datetime="19:00">19:00 hs</time>
+          </div>
+          <h3 class="actividad-card__titulo">Ajedrez Clásico: Jueves Culturosos</h3>
+          <p class="actividad-card__texto texto-card">Encuentro semanal para todos los niveles bajo sistema suizo a 5 rondas con reloj digital.</p>
+          <div class="actividad-card__acciones">
+            <a href="#inscripcion-ajedrez" class="actividad-card__boton boton-card" role="button">Inscribirme / Más info</a>
+          </div>
+        </article>
+
+        <!-- Actividad 3: Fiesta de Halloween -->
+        <article class="actividad-card">
+          <figure class="actividad-card__figura imagen-card">
+            <img src="imagenes/evento3.png" alt="Afiche Fiesta de Halloween: Juegos Sociales, Karaoke y Bailongo" class="actividad-card__img" loading="lazy">
+          </figure>
+          <div class="actividad-card__datos datos-card">
+            <time class="actividad-card__fecha" datetime="2026-10-31">Sábado 31/10/26</time>
+            <time class="actividad-card__hora" datetime="19:00">19:00 hs</time>
+          </div>
+          <h3 class="actividad-card__titulo">Noche Temática y Karaoke del Terror</h3>
+          <p class="actividad-card__texto texto-card">Concurso de disfraces, juegos temáticos de rol y deducción, tragos y música.</p>
+          <div class="actividad-card__acciones">
+            <a href="#inscripcion-halloween" class="actividad-card__boton boton-card" role="button">Inscribirme / Más info</a>
+          </div>
+        </article>
+
+        <!-- Actividad 4: Canciones para Naufragio -->
+        <article class="actividad-card">
+          <figure class="actividad-card__figura imagen-card">
+            <img src="imagenes/evento4.png" alt="Afiche Recital Canciones para Naufragio: 40 años de Oktubre" class="actividad-card__img" loading="lazy">
+          </figure>
+          <div class="actividad-card__datos datos-card">
+            <time class="actividad-card__fecha" datetime="2026-10-24">Sábado 24/10/26</time>
+            <time class="actividad-card__hora" datetime="19:00">19:00 hs</time>
+          </div>
+          <h3 class="actividad-card__titulo">Recital Acústico: 40 Años de Oktubre</h3>
+          <p class="actividad-card__texto texto-card">Presentación en vivo con músicos jóvenes locales recorriendo el disco emblemático.</p>
+          <div class="actividad-card__acciones">
+            <a href="#reserva-recital" class="actividad-card__boton boton-card" role="button">Inscribirme / Más info</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       4. FOOTER (Organismo: seccion-footer)
+       Ocupa toda la anchura en todos los tamaños.
+       ======================================================================== -->
+  <footer class="footer seccion-footer" id="contacto">
+    <!-- Átomo: imagen-estrella-2 (Esquina superior derecha del bloque del footer) -->
+    <figure class="footer__estrella imagen-estrella-2">
+      <img src="imagenes/estrella_negra.png" alt="Estrella decorativa final" width="32" height="32" class="footer__estrella-img">
+    </figure>
+
+    <div class="footer__contenedor contenedor-footer">
+      
+      <!-- Átomo: isotipo-2 (isotipo_culturosa.png: Luna silueta negra con ramas) -->
+      <div class="footer__isotipo isotipo-2">
+        <img src="imagenes/isotipo_culturosa.png" alt="Isotipo secundario La Culturosa" width="96" height="96" class="footer__isotipo-img">
+      </div>
+
+      <!-- Dirección y horarios -->
+      <div class="footer__info">
+        <p class="footer__esperamos">Los esperamos</p>
+        <p class="footer__horarios">Lunes a domingos - 17 a 01 hs.</p>
+        <address class="footer__direccion">8 n° 1088 e/54 y 55, Ciudad de La Plata</address>
+      </div>
+
+      <!-- Molécula: contenedor-redes -->
+      <div class="footer__redes contenedor-redes">
+        <a href="https://instagram.com/LaCulturosa_" class="footer__link-instagram" target="_blank" rel="noopener noreferrer" aria-label="Perfil de Instagram @LaCulturosa_">
+          <!-- Átomo: logo-instagram con capa de fusión oscurecer -->
+          <figure class="footer__figura-instagram logo-instagram">
+            <img src="imagenes/instagram_logo.png" alt="Logo Instagram" width="28" height="28" class="footer__instagram-img">
+          </figure>
+          <!-- Átomo: texto-instagram -->
+          <span class="footer__texto-instagram texto-instagram">@LaCulturosa_</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const contenedor = document.querySelector('.talleres__contenedor');
+      const barra = document.getElementById('talleres-barra');
+      const thumb = document.getElementById('talleres-barra-thumb');
+      if (!contenedor || !barra || !thumb) return;
+
+      const syncThumb = () => {
+        const maxScroll = contenedor.scrollWidth - contenedor.clientWidth;
+        if (maxScroll <= 0) return;
+        const pista = thumb.parentElement;
+        const maxMove = pista.clientWidth - thumb.clientWidth;
+        const ratio = contenedor.scrollLeft / maxScroll;
+        thumb.style.transform = `translateX(${ratio * maxMove}px)`;
+      };
+
+      const scrollToClientX = (clientX) => {
+        const pista = thumb.parentElement;
+        const rect = pista.getBoundingClientRect();
+        const usable = rect.width - thumb.clientWidth;
+        if (usable <= 0) return;
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left - thumb.clientWidth / 2) / usable));
+        const maxScroll = contenedor.scrollWidth - contenedor.clientWidth;
+        contenedor.scrollLeft = ratio * maxScroll;
+      };
+
+      let dragging = false;
+      barra.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        barra.setPointerCapture(e.pointerId);
+        scrollToClientX(e.clientX);
+      });
+      barra.addEventListener('pointermove', (e) => {
+        if (dragging) scrollToClientX(e.clientX);
+      });
+      barra.addEventListener('pointerup', () => { dragging = false; });
+      barra.addEventListener('pointercancel', () => { dragging = false; });
+
+      contenedor.addEventListener('scroll', syncThumb, { passive: true });
+      window.addEventListener('resize', syncThumb);
+      window.addEventListener('load', syncThumb);
+      syncThumb();
+    })();
+  </script>
+
+</body>
+</html>
